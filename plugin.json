@@ -1,0 +1,48 @@
+{
+  "name": "meta-ads-api",
+  "description": "Wraps the Meta Ads (Facebook/Instagram) API for creating, managing, and retrieving campaign data.",
+  "author": "Your Name",
+  "version": "1.0.0",
+  "main": "main.js",
+  "plugins": {
+    "create_campaign": {
+      "method": "POST",
+      "endpoint": "/v14.0/{ad_account_id}/campaigns",
+      "description": "Create a new campaign object.",
+      "parameters": [
+        {"name": "ad_account_id", "in": "path", "required": true, "type": "string"},
+        {"name": "payload", "in": "body", "required": true, "type": "object"}
+      ]
+    },
+    "create_ad_set": {
+      "method": "POST",
+      "endpoint": "/v14.0/{ad_account_id}/adsets",
+      "description": "Create an ad set.",
+      "parameters": [
+        {"name": "ad_account_id", "in": "path", "required": true, "type": "string"},
+        {"name": "payload", "in": "body", "required": true, "type": "object"}
+      ]
+    },
+    "create_ad": {
+      "method": "POST",
+      "endpoint": "/v14.0/{ad_account_id}/ads",
+      "description": "Create an ad.",
+      "parameters": [
+        {"name": "ad_account_id", "in": "path", "required": true, "type": "string"},
+        {"name": "payload", "in": "body", "required": true, "type": "object"}
+      ]
+    },
+    "get_campaigns": {
+      "method": "GET",
+      "endpoint": "/v14.0/{ad_account_id}/campaigns",
+      "description": "Retrieve a list of campaigns.",
+      "parameters": [
+        {"name": "ad_account_id", "in": "path", "required": true, "type": "string"}
+      ]
+    }
+  },
+  "auth": {
+    "type": "user_token",
+    "scopes": ["ads_management", "ads_read"]
+  }
+}
